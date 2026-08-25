@@ -1,4 +1,5 @@
 import React from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { FilmGrain } from './components/FilmGrain';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
@@ -28,6 +29,9 @@ export const App: React.FC = () => {
         <SkillsMarquee />
         <ContactSection />
       </main>
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 };
