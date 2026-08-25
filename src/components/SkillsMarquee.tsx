@@ -1,5 +1,5 @@
 import React from 'react';
-import { Code2, Database, Cpu, Sparkles, Layout, Server, Terminal, Layers } from 'lucide-react';
+import { Code2, Database, Layout, Server, Terminal, Layers } from 'lucide-react';
 
 interface SkillItem {
   name: string;
