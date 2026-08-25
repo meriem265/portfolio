@@ -117,25 +117,25 @@ export const SelectedWorkSection: React.FC = () => {
 
                   {/* View Source Link */}
                   <div>
-
-                   <a href="#contact"
-                    className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-ivory-200 hover:text-[#d97746] transition-colors uppercase group/link"
+                    <a
+                      href="#contact"
+                      className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-ivory-200 hover:text-[#d97746] transition-colors uppercase group/link"
                     >
-                    <span>{project.linkText}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform text-[#d97746]" />
-                  </a>
+                      <span>{project.linkText}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform text-[#d97746]" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Video Column */}
+                <div className="lg:col-span-7">
+                  <VideoPreview videoSrc={project.videoSrc} />
                 </div>
               </div>
-
-              {/* Video Column */}
-              <div className="lg:col-span-7">
-                <VideoPreview videoSrc={project.videoSrc} />
-              </div>
-            </div>
             </div>
           ))}
+        </div>
       </div>
-    </div>
     </section >
   );
 };
