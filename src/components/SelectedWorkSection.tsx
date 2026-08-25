@@ -117,26 +117,26 @@ export const SelectedWorkSection: React.FC = () => {
 
                   {/* View Source Link */}
                   <div>
-                    <a
-                      href="#contact"
-                      className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-ivory-200 hover:text-[#d97746] transition-colors uppercase group/link"
-                    >
-                      <span>{project.linkText}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform text-[#d97746]" />
-                    </a>
-                  </div>
-                </div>
 
-                {/* Video Column */}
-                <div className="lg:col-span-7">
-                  <VideoPreview videoSrc={project.videoSrc} />
+                   <a href="#contact"
+                    className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-ivory-200 hover:text-[#d97746] transition-colors uppercase group/link"
+                    >
+                    <span>{project.linkText}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform text-[#d97746]" />
+                  </a>
                 </div>
               </div>
+
+              {/* Video Column */}
+              <div className="lg:col-span-7">
+                <VideoPreview videoSrc={project.videoSrc} />
+              </div>
+            </div>
             </div>
           ))}
-        </div>
       </div>
-    </section>
+    </div>
+    </section >
   );
 };
 
@@ -163,12 +163,20 @@ const VideoPreview: React.FC<VideoPreviewProps> = ({ videoSrc }) => {
     }
   };
 
+  const handleFullscreen = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (videoRef.current && videoRef.current.requestFullscreen) {
+      videoRef.current.requestFullscreen();
+    }
+  };
+
   return (
     <div
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full py-16 sm:py-20 px-8 sm:px-12 lg:px-16 bg-[#1b080d] border-t border-ivory-100/5 overflow-hidden"
+      className="relative rounded-xl overflow-hidden aspect-[16/10] bg-[#120508] border border-ivory-100/10 hover:border-[#d97746]/50 transition-all duration-500 shadow-2xl group cursor-pointer"
     >
+
       {/* Video Element */}
       <video
         ref={videoRef}
@@ -184,10 +192,14 @@ const VideoPreview: React.FC<VideoPreviewProps> = ({ videoSrc }) => {
       <div className="absolute inset-0 bg-black/25 pointer-events-none group-hover:opacity-30 transition-opacity" />
 
       {/* Top Right Action Icons */}
-      <div className="absolute top-4 right-4 flex items-center gap-2 pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity">
-        <div className="p-1.5 rounded-md bg-black/60 backdrop-blur-md border border-ivory-100/10 text-ivory-200">
+      <div className="absolute top-4 right-4 flex items-center gap-2 opacity-80 group-hover:opacity-100 transition-opacity">
+        <button
+          onClick={handleFullscreen}
+          className="p-1.5 rounded-md bg-black/60 backdrop-blur-md border border-ivory-100/10 text-ivory-200 hover:text-[#d97746] hover:border-[#d97746]/50 transition-colors cursor-pointer"
+          title="Fullscreen"
+        >
           <Maximize2 className="w-3.5 h-3.5" />
-        </div>
+        </button>
       </div>
 
       {/* Center "HOVER TO ROLL" Badge */}
@@ -197,7 +209,7 @@ const VideoPreview: React.FC<VideoPreviewProps> = ({ videoSrc }) => {
           HOVER TO ROLL
         </div>
       </div>
+
     </div>
   );
 };
-
