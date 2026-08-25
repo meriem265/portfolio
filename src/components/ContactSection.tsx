@@ -18,7 +18,35 @@ const LinkedInIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' 
   </svg>
 );
 
-
+const contactChannels: ContactInfo[] = [
+  {
+    id: 'email',
+    label: 'EMAIL',
+    value: 'meriemachour755@gmail.com',
+    displayValue: 'meriemachour755@gmail.com',
+    href: 'mailto:meriemachour755@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Opening%20Scene',
+    icon: <Mail className="w-4 h-4" />,
+    actionText: 'Compose Email',
+  },
+  {
+    id: 'linkedin',
+    label: 'LINKEDIN',
+    value: 'https://www.linkedin.com/in/meriem-achour-0525682b0/',
+    displayValue: 'linkedin.com/in/meriem-achour',
+    href: 'https://www.linkedin.com/in/meriem-achour-0525682b0/',
+    icon: <LinkedInIcon className="w-4 h-4" />,
+    actionText: 'View Profile',
+  },
+  {
+    id: 'phone',
+    label: 'PHONE',
+    value: '+216 94961279',
+    displayValue: '+216 94961279',
+    href: 'tel:+21694961279',
+    icon: <Phone className="w-4 h-4" />,
+    actionText: 'Direct Call / WhatsApp',
+  },
+];
 
 export const ContactSection: React.FC = () => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
