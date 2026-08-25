@@ -108,9 +108,6 @@ export const AboutSection: React.FC = () => {
                   {/* Crosshairs */}
                   <div className="w-px h-5 bg-[#d97746]" />
                   <div className="h-px w-5 bg-[#d97746] absolute" />
-                  <div className="absolute -bottom-5 font-mono text-[9px] text-[#e28755] tracking-widest uppercase bg-black/80 px-1.5 py-0.5 rounded border border-[#d97746]/30">
-                    TARGET [{Math.round(mousePos.x)}, {Math.round(mousePos.y)}]
-                  </div>
                 </div>
               )}
 
@@ -127,7 +124,6 @@ export const AboutSection: React.FC = () => {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#d97746]" />
                 MERIEM ACHOUR
               </span>
-              <span className="text-ivory-400">ISO 400 &bull; 35MM</span>
             </div>
           </motion.div>
         </motion.div>
