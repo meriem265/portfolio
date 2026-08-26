@@ -17,7 +17,7 @@ const projects: ProjectData[] = [
   {
     id: 'les-dunes',
     num: '01',
-    year: '2025',
+    year: '2026',
     title: 'Les Dunes',
     subtitle: 'Cinematic restaurant vitrine',
     description: 'A desert restaurant introduced like a short film — scroll-driven scenes, a menu that unfolds, and a map that finds you.',
@@ -28,7 +28,7 @@ const projects: ProjectData[] = [
   {
     id: 'aura-drive',
     num: '02',
-    year: '2025',
+    year: '2026',
     title: 'Aura Drive',
     subtitle: 'Luxury rental platform + AI concierge',
     description: 'Full-stack booking for luxury vehicles: JWT auth, an admin backstage, card payments, PDF contracts and a Gemini/Claude concierge.',
